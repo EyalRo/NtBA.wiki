@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Get Involved](Get-Involved)
+- [Screenshots](Screenshots)
 - [Vision](Vision)
 - [Roadmap](Roadmap)
 - [Developer Guide](Developer-Guide)
