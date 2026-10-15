@@ -2,9 +2,11 @@
 
 ```
 crates/ntba-core   platform-independent game: simulation + software renderer (no deps)
-crates/ntba-wasm   cdylib exposing ntba-core through a plain C ABI
-web/               static host page: canvas, keyboard, fixed-timestep loop
-scripts/           build-web.sh, serve.sh
+crates/ntba-net    online play: wire protocol, transport trait, lock-step session (no deps but ntba-core)
+crates/ntba-wasm   cdylib exposing ntba-core and ntba-net through a plain C ABI
+web/               static host page: canvas, keyboard, fixed-timestep loop, WebRTC (net.js)
+signaling/         Cloudflare Worker + Durable Object for online matchmaking (see Online Play)
+scripts/           build-web.sh, serve.sh, determinism and wasm net checks
 ```
 
 ## Data flow
@@ -22,6 +24,10 @@ canvas  ◀─ RGBA bytes ◀── ntba_framebuffer() ◀ ntba_render() ◀ ren
   expands it to RGBA. The page scales the canvas with CSS `image-rendering: pixelated`.
 - The wasm module uses a C ABI, not `wasm-bindgen`, so the only build requirement is the
   `wasm32-unknown-unknown` target. Keep the exported surface tiny (`ntba-wasm/src/lib.rs`).
+
+Online play reuses the same loop: instead of `ntba_step`, the host calls `ntba_net_step`, which
+runs a lock-step session (`crates/ntba-net`) that exchanges input bytes with the other peer over
+WebRTC. See [Online Play](Online-Play).
 
 ## Period constraints
 
@@ -90,8 +96,9 @@ them. Shot clock 24 s, one 5-minute period, Enter restarts after the buzzer.
 
 ## Where the next milestones plug in
 
-- **Opposition / bot AI:** a second `[Player; 5]` in `Game` and a `controller` per player
-  (human, bot, remote) producing the same `u8` input mask — that is also the seam for P2P.
+- **Opposition / bot AI:** a `controller` per player (human, bot, remote) producing the same
+  `u8` input mask. Online play already works at the team-pad level (`ntba-net`); a controller
+  abstraction would let a bot or a second local player share a team.
 - **Sprites:** player/ball/referee drawing in `render.rs` is procedural today; swap for
   hand-authored sprite sheets (indexed pixels in the same 32-colour palette) without touching
   the simulation.

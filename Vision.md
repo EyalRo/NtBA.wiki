@@ -2,7 +2,7 @@
 
 This is the original project brief the repository was started from, kept verbatim in spirit so
 contributors share the same goals. See [Architecture](Architecture) for how the code is
-organised today and the [README](https://github.com/EyalRo/NtBA#readme) for the short version.
+organised today and [How to Play](How-to-Play) for the short version.
 
 ## What this is
 
@@ -58,7 +58,7 @@ the 1989 NBA championship. Nostalgia rarely matches the box score.
 
 - Player identities and rosters — deliberately out of scope initially.
 - Exact internal resolution and palette — tune against reference research (see [Reference Games](Reference-Games)).
-- Online transport details — P2P is the direction; the concrete protocol is for implementation.
+- Online play: designed and implemented as lock-step peer-to-peer over WebRTC with a small signalling service; see [Online Play](Online-Play). Open items: deployment, cross-browser testing, a TURN fallback decision.
 - Desktop packaging — planned, but secondary to a stable browser game.
 
 ## Addendum: more inspiration

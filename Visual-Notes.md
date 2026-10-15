@@ -111,7 +111,7 @@ change the look.
 
 ![NtBA side view](https://raw.githubusercontent.com/wiki/EyalRo/NtBA/images/game-side-view.png)
 
-The proof of concept was reworked to chase this look (see the screenshots in the [README](https://github.com/EyalRo/NtBA#readme)). Status:
+The proof of concept was reworked to chase this look (see the screenshots on [How to Play](How-to-Play)). Status:
 
 | Aspect | Original | NtBA now | Still to do |
 | --- | --- | --- | --- |
